@@ -51,6 +51,12 @@
    "dose": {
     "n": 1,
     "u": "tsp"
+   },
+   "photo": {
+    "src": "/img/rooibos.jpg",
+    "credit": "Żółwiciel",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rooibos_tea_in_a_glass_with_dry_rooibos.jpg"
    }
   },
   {
@@ -73,6 +79,12 @@
    "pairs": {
     "en": "Mint tea, genmaicha, green tea latte",
     "ja": "ミントティー、玄米茶、抹茶ラテ"
+   },
+   "photo": {
+    "src": "/img/green-tea.jpg",
+    "credit": "El mosati",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:00122615-Sencha-tea-Leaves.jpg"
    }
   },
   {
@@ -99,6 +111,12 @@
    "dose": {
     "n": 1,
     "u": "tbsp"
+   },
+   "photo": {
+    "src": "/img/hojicha.jpg",
+    "credit": "Wikimedia Commons user",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Karigane-hojicha.jpeg"
    }
   },
   {
@@ -121,6 +139,12 @@
    "pairs": {
     "en": "Matcha latte, matcha cookies, warabi mochi",
     "ja": "抹茶ラテ、抹茶クッキー、わらび餅"
+   },
+   "photo": {
+    "src": "/img/matcha.jpg",
+    "credit": "dungthuyvunguyen",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Matcha_layout_with_leaf,_tea,_and_powder.jpg"
    }
   },
   {
@@ -147,6 +171,12 @@
    "dose": {
     "n": 2,
     "u": "pod"
+   },
+   "photo": {
+    "src": "/img/green-cardamom.jpg",
+    "credit": "Misterneedlemouse",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Green_Cardamom_Pods.jpg"
    }
   },
   {
@@ -173,6 +203,12 @@
    "dose": {
     "n": 0.25,
     "u": "pod"
+   },
+   "photo": {
+    "src": "/img/black-cardamom.jpg",
+    "credit": "Miansari66",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Cardamom_Large.JPG"
    }
   },
   {
@@ -199,6 +235,12 @@
    "dose": {
     "n": 1,
     "u": ""
+   },
+   "photo": {
+    "src": "/img/cloves.jpg",
+    "credit": "Jorge Barrios",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Cloves.JPG"
    }
   },
   {
@@ -251,6 +293,12 @@
    "dose": {
     "n": 3,
     "u": ""
+   },
+   "photo": {
+    "src": "/img/black-pepper.jpg",
+    "credit": "Misterneedlemouse",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tellicherry_Black_Peppercorns.jpg"
    }
   },
   {
@@ -277,6 +325,12 @@
    "dose": {
     "n": 0.25,
     "u": "star"
+   },
+   "photo": {
+    "src": "/img/star-anise.jpg",
+    "credit": "Jebulon",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Star_aniseed.jpg"
    }
   },
   {
@@ -303,6 +357,12 @@
    "dose": {
     "n": 0.25,
     "u": "tsp"
+   },
+   "photo": {
+    "src": "/img/fennel.jpg",
+    "credit": "NanaYawBotar",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fennel_seeds_01.jpg"
    }
   },
   {
@@ -325,6 +385,12 @@
    "pairs": {
     "en": "Dal tadka, chili con carne, falafel",
     "ja": "ダールのタルカ、チリコンカン、ファラフェル"
+   },
+   "photo": {
+    "src": "/img/cumin.jpg",
+    "credit": "Fumikas Sagisavas",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dried_cumin_seeds.jpg"
    }
   },
   {
@@ -351,6 +417,12 @@
    "dose": {
     "n": 0.5,
     "u": "tsp"
+   },
+   "photo": {
+    "src": "/img/coriander-seed.jpg",
+    "credit": "Sanjay Acharya",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Coriander_Seeds.jpg"
    }
   },
   {
@@ -377,6 +449,12 @@
    "dose": {
     "n": 1,
     "u": "pinch"
+   },
+   "photo": {
+    "src": "/img/nutmeg.jpg",
+    "credit": "Sajith Erattupetta",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nutmeg_seed_and_skin.JPG"
    }
   },
   {
@@ -403,6 +481,12 @@
    "dose": {
     "n": 1,
     "u": ""
+   },
+   "photo": {
+    "src": "/img/allspice.jpg",
+    "credit": "Challiyan",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jamaican_pepper.jpg"
    }
   },
   {
@@ -429,6 +513,12 @@
    "dose": {
     "n": 3,
     "u": "strand"
+   },
+   "photo": {
+    "src": "/img/saffron.jpg",
+    "credit": "Rainer Zenz",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Iran_saffron_threads.jpg"
    }
   },
   {
@@ -455,6 +545,12 @@
    "dose": {
     "n": 0.25,
     "u": "tsp"
+   },
+   "photo": {
+    "src": "/img/turmeric.jpg",
+    "credit": "Trinity Saioo",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lakadong_Turmeric_Powder_final_product.jpg"
    }
   },
   {
@@ -481,6 +577,12 @@
    "dose": {
     "n": 1,
     "u": "pinch"
+   },
+   "photo": {
+    "src": "/img/dry-ginger.jpg",
+    "credit": "Obsidi♠nSoul",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Ginger_powder.JPG"
    }
   },
   {
@@ -551,6 +653,12 @@
    "dose": {
     "n": 0.5,
     "u": "tsp"
+   },
+   "photo": {
+    "src": "/img/rose-petals.jpg",
+    "credit": "Fumikas Sagisavas",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dried_rose_petals.jpg"
    }
   },
   {
@@ -599,6 +707,12 @@
    "dose": {
     "n": 1,
     "u": "tsp"
+   },
+   "photo": {
+    "src": "/img/lemongrass.jpg",
+    "credit": "Niman Lakra",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lemon_Grass_Edited_Photo.jpg"
    }
   },
   {
@@ -621,6 +735,12 @@
    "pairs": {
     "en": "Agua de jamaica, hibiscus syrup, jam",
     "ja": "アグア・デ・ハマイカ、ハイビスカスシロップ、ジャム"
+   },
+   "photo": {
+    "src": "/img/hibiscus.jpg",
+    "credit": "P1898",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dried_herbs_2026-05-24_Philippines_02.jpg"
    }
   },
   {
@@ -643,6 +763,12 @@
    "pairs": {
     "en": "Gur chai, Indian sweets, Indonesian wedang jahe in place of palm sugar",
     "ja": "グルチャイ、インドのお菓子、ウェダンジャヘ(パームシュガーの代わり)"
+   },
+   "photo": {
+    "src": "/img/jaggery.jpg",
+    "credit": "Mangosapiens",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaggery_cubes.jpg"
    }
   },
   {
@@ -713,6 +839,12 @@
    "pairs": {
     "en": "Dal tadka, rice, chapati, halwa",
     "ja": "ダールのタルカ、ご飯、チャパティ、ハルワ"
+   },
+   "photo": {
+    "src": "/img/ghee.jpg",
+    "credit": "Rainer Z ...",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Butterschmalz-3.jpg"
    }
   },
   {
@@ -735,6 +867,12 @@
    "pairs": {
     "en": "Kulfi, baklava, pistachio gelato",
     "ja": "クルフィ、バクラヴァ、ピスタチオジェラート"
+   },
+   "photo": {
+    "src": "/img/pistachio.jpg",
+    "credit": "Madmaxmarchhare at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pistachios_in_shells.jpg"
    }
   },
   {
@@ -761,6 +899,12 @@
    "dose": {
     "n": 0.5,
     "u": "tsp"
+   },
+   "photo": {
+    "src": "/img/tulsi.jpg",
+    "credit": "Steffen Bauer (www.saatpilot.de)",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ocimum_tenuiflorum_(holy_basil,_tulsi),_leaves_and_flower_spikes_(SaatPilot).jpg"
    }
   },
   {

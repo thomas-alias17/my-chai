@@ -78,6 +78,11 @@ select { font: inherit; color: var(--text); background: var(--surface); border: 
 .secondary { padding: .45rem 1rem; border-radius: 2rem; border: 1px solid var(--border); background: transparent; font-size: .9rem; }
 .primary { padding: .7rem 1.4rem; border-radius: 2rem; border: 0; background: var(--text); color: var(--bg); font-weight: 600; }
 .ing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0 1rem; margin-top: 1rem; }
+.ing-grid img, .photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: .25rem; background: var(--chip); }
+.ing-grid img, .ing-grid .noimg { margin-bottom: .4rem; }
+.noimg { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; border-radius: .25rem; background: var(--chip); color: var(--muted); font: 2rem var(--serif); }
+.photo { margin: .6rem 0 .8rem; }
+.photo figcaption { font-size: .75rem; color: var(--muted); margin-top: .3rem; }
 .ing-grid a { display: block; padding: .7rem 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text); font-family: var(--serif); }
 h2 { font-size: 1.3rem; margin: 2.5rem 0 .5rem; }
 #about { border-top: 1px solid var(--border); margin-top: 1.5rem; }
@@ -134,6 +139,7 @@ legend { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; co
     <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
   </nav>
   <p><span data-i18n="checked">List checked</span>: <span id="checked">…</span></p>
+  <p data-i18n="disclaimer">Independent personal guide, not affiliated with any shop, cafe or recipe author. Recipes are adapted from the linked originals; shop details come from their public pages and may be outdated or wrong. Always check the shop's own page before buying. Not medical advice. Spice photos are from Wikimedia Commons, credited on each spice page. Provided as-is, without warranty.</p>
 </footer>
 
 <dialog id="prefs-dlg">
@@ -165,7 +171,7 @@ const T = {
     rating: "Rating", noRating: "No rating found", ratingOn: "{r} on {src}", reviews: "{n} reviews", checkedOn: "checked {d}",
     supply: { producer: "Producer", "direct-import": "Direct import", specialist: "Specialist shop" },
     inChai: "In chai", pairs: "Also good in", buyAt: "Buy at", usedIn: "Used in", caffeineNote: "Contains caffeine.", noCaffeine: "Caffeine-free.",
-    back: "Back", notSold: "Not sold by the shops in this app yet.",
+    back: "Back", photo: "Photo", notSold: "Not sold by the shops in this app yet.",
     opts: {
       spice: { mild: "Mild: a hint of cardamom, like a café chai latte", medium: "Medium: ginger and cinnamon you can clearly taste", strong: "Strong: peppery heat in the throat, like Indian street chai" },
       sweet: { none: "None", low: "Low", medium: "Medium", high: "Sweet" },
@@ -192,7 +198,8 @@ const T = {
     tabYou: "おすすめ", tabRecipes: "レシピ", tabShops: "ショップ", tabIngredients: "スパイス",
     aboutTitle: "My Chaiについて",
     about: "My Chaiは日本の家でチャイを楽しむためのガイドです。公開されているレシピをもとにアレンジした、世界の100のチャイ レシピを収録しています。インドのマサラチャイ、カシミールのヌーンチャイ、湾岸諸国のカラク、イエメンのシャイ・アデニ、ケニアのチャイ、マレーシアのテ・タリック、香港ミルクティー、ルイボスやカフェインなしのチャイ、ターメリックミルクなど。スパイスの強さ、甘さ、カフェインの好みを選ぶと、実際に作れる3つのレシピを提案し、各スパイスを日本で買えるオンラインショップ(モールより輸入元や生産者を優先)を表示します。スパイスごとに、どんなものか、どう使うかを説明するページもあります。",
-    checked: "リスト確認日", prefsTitle: "あなたのチャイ",
+    checked: "リスト確認日",
+    disclaimer: "個人が作成した非公式のガイドで、店舗・カフェ・レシピの作者とは関係ありません。レシピはリンク先の元レシピをアレンジしたもので、店舗情報は各店の公開ページから集めたため、古い・誤っている場合があります。購入前に必ず店舗のページをご確認ください。医学的な助言ではありません。スパイスの写真はWikimedia Commonsのもので、各スパイスのページに出典を記載しています。内容は無保証です。", prefsTitle: "あなたのチャイ",
     prefsIntro: "好みのチャイを教えてください。合うレシピを3つ提案します。⚙ボタンからいつでも変更できます。",
     spice: "スパイスの強さ", sweet: "甘さ", milk: "ミルク", caffeine: "カフェイン", save: "保存",
     themeLabel: "ライト/ダークの切り替え", settingsLabel: "好みの設定", sections: "セクション", language: "言語",
@@ -207,7 +214,7 @@ const T = {
     rating: "評価", noRating: "評価は見つかりませんでした", ratingOn: "{src}で{r}", reviews: "{n}件のレビュー", checkedOn: "{d}確認",
     supply: { producer: "生産者", "direct-import": "直輸入", specialist: "専門店" },
     inChai: "チャイでの使い方", pairs: "ほかにも合う料理", buyAt: "購入先", usedIn: "使うレシピ", caffeineNote: "カフェインを含む。", noCaffeine: "カフェインなし。",
-    back: "戻る", notSold: "このアプリのショップではまだ扱いがありません。",
+    back: "戻る", photo: "写真", notSold: "このアプリのショップではまだ扱いがありません。",
     opts: {
       spice: { mild: "マイルド: カフェのチャイラテのように、カルダモンがほのかに香る", medium: "中くらい: 生姜とシナモンがはっきり感じられる", strong: "強め: インドの屋台チャイのように、胡椒の辛さがのどに来る" },
       sweet: { none: "なし", low: "控えめ", medium: "ふつう", high: "甘め" },
@@ -356,7 +363,9 @@ function ingredientPage(id) {
   const ing = ING[id];
   const sellers = data.stores.filter(s => s.sells.includes(id));
   const used = achievable.filter(r => r.ingredients.some(i => i.id === id));
-  return `<p><a href="#" id="back">${t.back}</a></p><article class="card"><h3>${esc(L(ing.name))}</h3>
+  const ph = ing.photo ? `<figure class="photo"><img src="${esc(ing.photo.src)}" alt="${esc(L(ing.name))}" loading="lazy">
+    <figcaption>${t.photo}: ${esc(ing.photo.credit)}, ${esc(ing.photo.license)}, ${ext(ing.photo.page, "Wikimedia Commons")}</figcaption></figure>` : "";
+  return `<p><a href="#" id="back">${t.back}</a></p><article class="card"><h3>${esc(L(ing.name))}</h3>${ph}
     <p class="note">${esc(L(ing.about))}</p><p class="meta">${ing.caffeine ? t.caffeineNote : t.noCaffeine}</p>
     <h4>${t.inChai}</h4><p class="note">${esc(L(ing.chai))}</p>
     <h4>${t.pairs}</h4><p class="note">${esc(L(ing.pairs))}</p>
@@ -479,7 +488,7 @@ function render() {
   }
   if (tab === "shops") { list.innerHTML = data.stores.map(storeCard).join(""); return; }
   const spices = data.ingredients.filter(i => i.about).sort((a, b) => L(a.name).localeCompare(L(b.name), lang));
-  list.innerHTML = builder() + `<div class="ing-grid">${spices.map(i => `<a href="#i/${i.id}">${esc(L(i.name))}</a>`).join("")}</div>`;
+  list.innerHTML = builder() + `<div class="ing-grid">${spices.map(i => `<a href="#i/${i.id}">${i.photo ? `<img src="${esc(i.photo.src)}" alt="" loading="lazy">` : `<span class="noimg" aria-hidden="true">${esc(L(i.name).charAt(0))}</span>`}${esc(L(i.name))}</a>`).join("")}</div>`;
   wireBuilder();
 }
 
