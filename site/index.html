@@ -51,7 +51,7 @@ h2, h3 { font-family: var(--serif); font-weight: 500; }
 @media (max-width: 600px) { .banner img { aspect-ratio: 3 / 2; } }
 :root[data-theme="dark"] .banner img { filter: brightness(.88); }
 button { font: inherit; color: inherit; cursor: pointer; }
-.icon-btn { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: transparent; font-size: 1.15rem; line-height: 1; color: var(--muted); }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: transparent; font-size: 1.15rem; line-height: 1; color: var(--muted); }
 [role="tablist"] {
   position: sticky; top: 0; z-index: 1; display: flex; gap: 1.25rem;
   background: var(--bg); padding: 1.25rem 0 0; margin-bottom: 1rem; border-bottom: 1px solid var(--border);
@@ -112,7 +112,7 @@ legend { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; co
   <div class="top">
     <h1>My Chai</h1>
     <button class="icon-btn" id="theme-btn" type="button" data-i18n-aria="themeLabel" aria-label="Switch light or dark theme">◐</button>
-    <button class="icon-btn" id="settings-btn" type="button" data-i18n-aria="settingsLabel" aria-label="Preferences">⚙</button>
+    <button class="icon-btn" id="settings-btn" type="button" data-i18n-aria="settingsLabel" aria-label="Preferences"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </div>
   <p class="tagline" data-i18n="tagline">Chai recipes from around the world, matched to your taste, with the spices you can buy online in Japan.</p>
   <picture class="banner">
@@ -152,7 +152,7 @@ legend { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; co
 <dialog id="prefs-dlg">
   <form id="prefs-form" method="dialog">
     <h2 data-i18n="prefsTitle">Your chai</h2>
-    <p class="msg" id="prefs-intro" data-i18n="prefsIntro" hidden>Tell My Chai how you like your chai. It will suggest three recipes that fit; change this any time with the ⚙ button.</p>
+    <p class="msg" id="prefs-intro" data-i18n="prefsIntro" hidden>Tell My Chai how you like your chai. It will suggest three recipes that fit; change this any time with the gear button at the top.</p>
     <fieldset><legend data-i18n="spice">Spice strength</legend><div class="opts" data-name="spice"></div></fieldset>
     <fieldset><legend data-i18n="sweet">Sweetness</legend><div class="opts" data-name="sweet"></div></fieldset>
     <fieldset><legend data-i18n="milk">Milk</legend><div class="opts" data-name="milk"></div></fieldset>
@@ -207,7 +207,7 @@ const T = {
     about: "My Chaiは日本の家でチャイを楽しむためのガイドです。公開されているレシピをもとにアレンジした、世界の100のチャイ レシピを収録しています。インドのマサラチャイ、カシミールのヌーンチャイ、湾岸諸国のカラク、イエメンのシャイ・アデニ、ケニアのチャイ、マレーシアのテ・タリック、香港ミルクティー、ルイボスやカフェインなしのチャイ、ターメリックミルクなど。スパイスの強さ、甘さ、カフェインの好みを選ぶと、実際に作れる3つのレシピを提案し、各スパイスを日本で買えるオンラインショップ(モールより輸入元や生産者を優先)を表示します。スパイスごとに、どんなものか、どう使うかを説明するページもあります。",
     checked: "リスト確認日",
     disclaimer: "個人が作成した非公式のガイドで、店舗・カフェ・レシピの作者とは関係ありません。レシピはリンク先の元レシピをアレンジしたもので、店舗情報は各店の公開ページから集めたため、古い・誤っている場合があります。購入前に必ず店舗のページをご確認ください。医学的な助言ではありません。スパイスの写真はWikimedia Commonsのもので、各スパイスのページに出典を記載しています。内容は無保証です。", prefsTitle: "あなたのチャイ",
-    prefsIntro: "好みのチャイを教えてください。合うレシピを3つ提案します。⚙ボタンからいつでも変更できます。",
+    prefsIntro: "好みのチャイを教えてください。合うレシピを3つ提案します。右上の歯車ボタンからいつでも変更できます。",
     spice: "スパイスの強さ", sweet: "甘さ", milk: "ミルク", caffeine: "カフェイン", save: "保存",
     themeLabel: "ライト/ダークの切り替え", settingsLabel: "好みの設定", sections: "セクション", language: "言語",
     noPrefs: "好みを設定するとおすすめが表示されます。", setPrefs: "好みを設定",
