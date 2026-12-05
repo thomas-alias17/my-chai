@@ -1,0 +1,37 @@
+My Chai weekly store refresh.
+
+IMPORTANT: this is an unattended run. No user will read or answer anything until it ends: never ask a question, never wait for confirmation, and decide yourself using the rules below. If an item cannot be processed, skip it and report it in the summary. The run ends the moment you end your turn, and anything still running in the background is killed. Never run commands in the background, never wait for monitors or notifications, and never end your turn until the final step is pushed or has failed.
+
+1. Load data.json. Sort the entries of "stores" by "verified" ascending. Work through that order until 4 stores have been read successfully or 8 have been attempted, whichever comes first. Do not touch recipes, ingredients or any other store.
+2. Fetch in the foreground, one URL at a time with plain curl (20 s timeout, 2 s pause), at most 10 per shell command. On 429 or timeout retry once at the end; on 403 try WebFetch once.
+3. For each store:
+   a. Fetch its "url". If it returns 404, or the page says the shop has closed (閉店, 閉業, 営業終了, "permanently closed"), delete the store. Remove nothing else.
+   b. Shipping: read the shop's shipping policy page (Shopify shops: <url>policies/shipping-policy). If the fee or free-shipping threshold changed, rewrite "shipping" in English and Japanese with the same style as the existing text.
+   c. sells: for Shopify shops, for each ingredient id in "sells", call <url>search/suggest.json?q=<English ingredient name>&resources%5Btype%5D=product with a 6 s pause between calls. Remove an id only if the search returns products and none of them is that ingredient. For other shops, check only that the shop page still lists the products named in "note".
+   d. ready: check that each "ready" url still loads; remove an entry only on 404.
+   e. Rating: only if "rating_checked" is more than 90 days before today, run one web search for the shop's Google rating. If a rating appears, set "rating", "reviews" and "rating_source" (the page that shows it). If it shows a rating below 4.0 or clear complaints, delete the store. Set "rating_checked" to today either way.
+   Set a read store's "verified" to today (Asia/Tokyo). A store you could not read keeps its old "verified" date.
+4. Set "checked" to today. Validate: JSON parses; every store has all fields; every id in "sells" exists in "ingredients"; no em dash anywhere; "supply" is producer, direct-import or specialist. If a check fails, fix it and validate again. If it still fails, run "git checkout -- data.json", skip step 5, and report it in the summary.
+5. If no store was read successfully, run "git checkout -- data.json", do not commit, and go to the summary. Otherwise commit only data.json with the message "Store refresh YYYY-MM-DD: N verified, N changed, N removed", then run "git pull --rebase origin main" and "git push origin HEAD:main" (no other branch, no pull request). If the push is rejected, repeat both commands once. If the rebase conflicts, run "git rebase --abort", do not push, and report it.
+
+Finish with a short summary: stores checked, changed (store + field + old -> new), removed (with reason), unreadable.
+
+SHARED RULES (all runs)
+
+Repo: this repository. data.json is the only data file. Format: {"checked", "ingredients", "stores", "recipes"}, UTF-8, indent 1. The live site https://www.chaijapan.com loads it on every visit, so a commit to main is a publish. Keep the JSON valid, UTF-8, with the same indentation and key order as the existing file.
+
+Store fields:
+- id: kebab-case, never changed.
+- name, prefecture, note, shipping: {"en", "ja"} text.
+- url: the shop's own online store. maps: Google Maps search link.
+- supply: producer (makes or grows what it sells) | direct-import (imports itself) | specialist (specialist retailer).
+- rating: number or null. reviews: number or null. rating_source: URL of the page showing the rating, or null. rating_checked: YYYY-MM-DD.
+- sells: ingredient ids from "ingredients" that the shop sells online.
+- ready: list of {"name": {"en", "ja"}, "url"} for ready-made chai products.
+- verified: YYYY-MM-DD, the last day the store was read successfully.
+
+Inclusion criteria: the shop sells online to anywhere in Japan from its own site (not only through Amazon, Rakuten or Yahoo); producers and direct importers preferred; a store is removed only on positive evidence of closure or a bad signal (rating below 4.0 or clear complaints).
+
+Writing rules: never use the em dash character; English and Japanese text for every text field, plain and factual; no phone numbers, emails or personal names.
+
+Fetching rules: plain requests only (curl, and the single WebFetch try from step 2). Never spoof headers, rotate user agents, or get around a 403, 429, captcha or robot check. If a page cannot be read, leave that store unchanged and list it under Unreadable.

@@ -1,0 +1,21 @@
+{
+  "name": "My Chai",
+  "short_name": "My Chai",
+  "description": "Chai recipes from around the world matched to your taste, with online shops in Japan for every spice.",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf4ea",
+  "theme_color": "#6b3f24",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

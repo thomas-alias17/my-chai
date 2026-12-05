@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chai recipes from around the world, with spices you can buy in Japan | My Chai</title>
+<meta name="description" content="My Chai picks chai recipes for your taste from 100 recipes around the world (masala chai, karak, noon chai, teh tarik, rooibos chai and more) and shows where to buy each spice online in Japan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.chaijapan.com/">
+<meta property="og:title" content="My Chai: chai recipes and chai spices in Japan">
+<meta property="og:description" content="100 chai recipes from around the world, matched to your taste, with online shops in Japan for every spice.">
+<link rel="alternate" hreflang="en" href="https://www.chaijapan.com/">
+<link rel="alternate" hreflang="ja" href="https://www.chaijapan.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://www.chaijapan.com/">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#6b3f24">
+<script>
+document.documentElement.dataset.theme = localStorage.getItem("theme") ||
+  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<style>
+:root {
+  --bg: #faf4ea; --surface: #fffaf2; --text: #2b1a10; --muted: #6b5444;
+  --accent: #7a4524; --on-accent: #ffffff; --border: #e3d3bd; --chip: #f1e4d1; --good: #2f6b3a;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #1c130e; --surface: #271b14; --text: #f3e7d8; --muted: #c4ad97;
+  --accent: #e0a26b; --on-accent: #1c130e; --border: #45332a; --chip: #3a2a1f; --good: #8fd19e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+a { color: var(--accent); }
+header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1rem; }
+.top { display: flex; align-items: center; gap: .5rem; }
+h1 { font-size: 1.6rem; margin: 0; flex: 1; }
+.tagline { margin: .25rem 0 .25rem; color: var(--muted); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.icon-btn {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); font-size: 1.2rem; line-height: 1;
+}
+[role="tablist"] {
+  position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem;
+  background: var(--bg); padding: .75rem 0 .5rem;
+}
+[role="tab"] {
+  padding: .6rem .2rem; border-radius: .75rem; border: 1px solid var(--border);
+  background: var(--surface); font-weight: 600; font-size: .95rem;
+}
+[role="tab"][aria-selected="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.chips { display: flex; gap: .4rem; flex-wrap: wrap; margin: .25rem 0 .75rem; }
+.chip {
+  padding: .4rem .8rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--chip); min-height: 2.25rem;
+}
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.msg { color: var(--muted); margin: .5rem 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: .9rem 1rem; margin: 0 0 .75rem; }
+.card h3 { margin: 0 0 .2rem; font-size: 1.1rem; }
+.card h4 { margin: .8rem 0 .3rem; font-size: 1rem; }
+.meta { color: var(--muted); font-size: .9rem; margin: 0; }
+.note { margin: .4rem 0; }
+.badge { display: inline-block; font-size: .8rem; padding: .1rem .5rem; border-radius: .6rem; background: var(--chip); margin: .1rem .25rem .1rem 0; }
+.badge.good { color: var(--good); font-weight: 600; }
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+.list { padding-left: 1.2rem; margin: .4rem 0; }
+.list li { margin: .2rem 0; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+.secondary { padding: .5rem .9rem; border-radius: .75rem; border: 1px solid var(--border); background: var(--chip); }
+.primary { padding: .7rem 1.2rem; border-radius: .75rem; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.ing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .5rem; }
+.ing-grid a { display: block; padding: .7rem .8rem; border-radius: .75rem; border: 1px solid var(--border); background: var(--surface); text-decoration: none; color: var(--text); }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 .5rem; }
+#about p { color: var(--muted); }
+footer { padding-bottom: 2rem; color: var(--muted); font-size: .9rem; }
+footer nav { display: flex; gap: 1rem; margin: .5rem 0; }
+dialog {
+  border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); color: var(--text);
+  width: min(32rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1rem 1.25rem;
+}
+dialog::backdrop { background: #0008; }
+dialog h2 { margin-top: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+legend { font-weight: 600; margin-bottom: .4rem; }
+.opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+.opts label { padding: .45rem .8rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--chip); }
+.opts input { accent-color: var(--accent); margin: 0 .35rem 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>My Chai</h1>
+    <button class="icon-btn" id="theme-btn" type="button" data-i18n-aria="themeLabel" aria-label="Switch light or dark theme">◐</button>
+    <button class="icon-btn" id="settings-btn" type="button" data-i18n-aria="settingsLabel" aria-label="Preferences">⚙</button>
+  </div>
+  <p class="tagline" data-i18n="tagline">Chai recipes from around the world, matched to your taste, with the spices you can buy online in Japan.</p>
+</header>
+
+<main>
+  <div role="tablist" data-i18n-aria="sections" aria-label="Sections">
+    <button role="tab" id="tab-you" data-tab="you" aria-selected="true" data-i18n="tabYou">For you</button>
+    <button role="tab" id="tab-recipes" data-tab="recipes" aria-selected="false" data-i18n="tabRecipes">Recipes</button>
+    <button role="tab" id="tab-shops" data-tab="shops" aria-selected="false" data-i18n="tabShops">Shops</button>
+    <button role="tab" id="tab-ingredients" data-tab="ingredients" aria-selected="false" data-i18n="tabIngredients">Spices</button>
+  </div>
+  <section role="tabpanel" id="panel" aria-labelledby="tab-you">
+    <div class="chips" id="chips"></div>
+    <p class="msg" id="msg"></p>
+    <div id="list"></div>
+  </section>
+
+  <section id="about">
+    <h2 data-i18n="aboutTitle">About My Chai</h2>
+    <p data-i18n="about">My Chai is a home guide to chai in Japan. It holds 100 chai recipes from around the world, each adapted from a published recipe: Indian masala chai, Kashmiri noon chai, Gulf karak, Yemeni shai adeni, Kenyan chai, Malaysian teh tarik, Hong Kong milk tea, rooibos and caffeine-free chai, turmeric milk and more. Tell it how strong, sweet and caffeinated you like your chai and it suggests three recipes you can actually make, with online shops in Japan for every spice, preferring importers and producers over marketplaces. Each spice has its own page explaining what it is and how to use it.</p>
+  </section>
+</main>
+
+<footer>
+  <nav data-i18n-aria="language" aria-label="Language">
+    <a href="/" hreflang="en" lang="en">English</a>
+    <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+  </nav>
+  <p><span data-i18n="checked">List checked</span>: <span id="checked">…</span></p>
+</footer>
+
+<dialog id="prefs-dlg">
+  <form id="prefs-form" method="dialog">
+    <h2 data-i18n="prefsTitle">Your chai</h2>
+    <p class="msg" id="prefs-intro" data-i18n="prefsIntro" hidden>Tell My Chai how you like your chai. It will suggest three recipes that fit; change this any time with the ⚙ button.</p>
+    <fieldset><legend data-i18n="spice">Spice strength</legend><div class="opts" data-name="spice"></div></fieldset>
+    <fieldset><legend data-i18n="sweet">Sweetness</legend><div class="opts" data-name="sweet"></div></fieldset>
+    <fieldset><legend data-i18n="milk">Milk</legend><div class="opts" data-name="milk"></div></fieldset>
+    <fieldset><legend data-i18n="caffeine">Caffeine</legend><div class="opts" data-name="caffeine"></div></fieldset>
+    <button class="primary" type="submit" data-i18n="save">Save</button>
+  </form>
+</dialog>
+
+<script>
+const DATA_URL = "https://raw.githubusercontent.com/thomas-alias17/my-chai/main/data.json";
+const lang = location.pathname.startsWith("/ja") ? "ja" : "en";
+
+const T = {
+  en: {
+    noPrefs: "Set your preferences to get suggestions.", setPrefs: "Set preferences",
+    notForMe: "Not for me", skippedAll: "No more recipes fit your preferences.", resetSkipped: "Show skipped recipes again",
+    youIntro: "Three recipes for your taste, all makeable with spices sold online in Japan.",
+    all: "All", decaf: "Caffeine-free", count: "{n} recipes",
+    region: { india: "India", "south-asia": "South Asia", "middle-east": "Middle East", africa: "Africa", "east-asia": "East Asia", "americas-europe": "Americas & Europe" },
+    original: "Original recipe", ingredients: "Ingredients", steps: "Steps", whereToBuy: "Where to buy",
+    optional: "optional", pantry: "Any supermarket: {list}", serves: "Serves {n}",
+    shipping: "Shipping", sells: "Sells", ready: "Ready-made chai", map: "Google Maps", site: "Shop",
+    rating: "Rating", noRating: "No rating found", ratingOn: "{r} on {src}", reviews: "{n} reviews", checkedOn: "checked {d}",
+    supply: { producer: "Producer", "direct-import": "Direct import", specialist: "Specialist shop" },
+    inChai: "In chai", pairs: "Also good in", buyAt: "Buy at", usedIn: "Used in", caffeineNote: "Contains caffeine.", noCaffeine: "Caffeine-free.",
+    back: "Back", notSold: "Not sold by the shops in this app yet.",
+    opts: {
+      spice: { mild: "Mild", medium: "Medium", strong: "Strong" },
+      sweet: { none: "None", low: "Low", medium: "Medium", high: "Sweet" },
+      milk: { cow: "Cow milk", plant: "Plant milk", none: "No milk" },
+      caffeine: { none: "None", low: "A little", any: "Any" }
+    },
+    rcaf: { none: "Caffeine-free", low: "Low caffeine", full: "Caffeine" },
+    rspice: { mild: "Mild spice", medium: "Medium spice", strong: "Strong spice" },
+    rsweet: { none: "Unsweetened", low: "Low sugar", medium: "Medium sweet", high: "Sweet" },
+    loadErr: "Could not load the list. Check your connection and reload."
+  },
+  ja: {
+    title: "世界のチャイ レシピと、日本で買えるチャイ スパイス | My Chai",
+    description: "My Chaiは、世界の100のチャイ レシピ(マサラチャイ、カラク、ヌーンチャイ、テ・タリック、ルイボスチャイなど)から好みに合うものを選び、日本で各スパイスを買えるオンラインショップを紹介します。",
+    tagline: "世界のチャイ レシピを好みに合わせて。スパイスは日本のオンラインショップで。",
+    tabYou: "おすすめ", tabRecipes: "レシピ", tabShops: "ショップ", tabIngredients: "スパイス",
+    aboutTitle: "My Chaiについて",
+    about: "My Chaiは日本の家でチャイを楽しむためのガイドです。公開されているレシピをもとにアレンジした、世界の100のチャイ レシピを収録しています。インドのマサラチャイ、カシミールのヌーンチャイ、湾岸諸国のカラク、イエメンのシャイ・アデニ、ケニアのチャイ、マレーシアのテ・タリック、香港ミルクティー、ルイボスやカフェインなしのチャイ、ターメリックミルクなど。スパイスの強さ、甘さ、カフェインの好みを選ぶと、実際に作れる3つのレシピを提案し、各スパイスを日本で買えるオンラインショップ(モールより輸入元や生産者を優先)を表示します。スパイスごとに、どんなものか、どう使うかを説明するページもあります。",
+    checked: "リスト確認日", prefsTitle: "あなたのチャイ",
+    prefsIntro: "好みのチャイを教えてください。合うレシピを3つ提案します。⚙ボタンからいつでも変更できます。",
+    spice: "スパイスの強さ", sweet: "甘さ", milk: "ミルク", caffeine: "カフェイン", save: "保存",
+    themeLabel: "ライト/ダークの切り替え", settingsLabel: "好みの設定", sections: "セクション", language: "言語",
+    noPrefs: "好みを設定するとおすすめが表示されます。", setPrefs: "好みを設定",
+    notForMe: "これは違う", skippedAll: "好みに合うレシピはこれ以上ありません。", resetSkipped: "スキップしたレシピを戻す",
+    youIntro: "あなたの好みに合う3つのレシピ。どれも日本のオンラインショップで買えるスパイスで作れます。",
+    all: "すべて", decaf: "カフェインなし", count: "{n}件のレシピ",
+    region: { india: "インド", "south-asia": "南アジア", "middle-east": "中東", africa: "アフリカ", "east-asia": "東アジア", "americas-europe": "南北アメリカ・ヨーロッパ" },
+    original: "元のレシピ", ingredients: "材料", steps: "作り方", whereToBuy: "どこで買う",
+    optional: "お好みで", pantry: "スーパーで: {list}", serves: "{n}杯分",
+    shipping: "送料", sells: "取扱い", ready: "既製のチャイ", map: "Googleマップ", site: "ショップ",
+    rating: "評価", noRating: "評価は見つかりませんでした", ratingOn: "{src}で{r}", reviews: "{n}件のレビュー", checkedOn: "{d}確認",
+    supply: { producer: "生産者", "direct-import": "直輸入", specialist: "専門店" },
+    inChai: "チャイでの使い方", pairs: "ほかにも合う料理", buyAt: "購入先", usedIn: "使うレシピ", caffeineNote: "カフェインを含む。", noCaffeine: "カフェインなし。",
+    back: "戻る", notSold: "このアプリのショップではまだ扱いがありません。",
+    opts: {
+      spice: { mild: "マイルド", medium: "中くらい", strong: "強め" },
+      sweet: { none: "なし", low: "控えめ", medium: "ふつう", high: "甘め" },
+      milk: { cow: "牛乳", plant: "植物性ミルク", none: "ミルクなし" },
+      caffeine: { none: "なし", low: "少しなら", any: "気にしない" }
+    },
+    rcaf: { none: "カフェインなし", low: "カフェイン少なめ", full: "カフェインあり" },
+    rspice: { mild: "スパイス控えめ", medium: "スパイス中くらい", strong: "スパイス強め" },
+    rsweet: { none: "甘さなし", low: "甘さ控えめ", medium: "ふつうの甘さ", high: "甘め" },
+    loadErr: "リストを読み込めませんでした。接続を確認して再読み込みしてください。"
+  }
+};
+const t = T[lang];
+const tx = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+const L = o => o[lang] || o.en;
+
+if (lang !== "en") {
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelector('meta[name="description"]').content = t.description;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t[el.dataset.i18nAria]); });
+}
+
+const store = {
+  get: (k, d) => JSON.parse(localStorage.getItem(k)) ?? d,
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+};
+let prefs = store.get("prefs", null);
+let skipped = store.get("skipped", []);
+let tab = "you", region = "", decafOnly = false, data, ING, STORES, achievable;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const badge = (text, cls = "") => `<span class="badge ${cls}">${esc(text)}</span>`;
+
+// Theme
+$("theme-btn").onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("theme", next);
+};
+
+// Preferences
+document.querySelectorAll(".opts").forEach(box => {
+  const name = box.dataset.name;
+  box.innerHTML = Object.entries(t.opts[name]).map(([v, label]) =>
+    `<label><input type="radio" name="${name}" value="${v}" required>${label}</label>`).join("");
+});
+function openPrefs(first) {
+  const f = $("prefs-form");
+  if (prefs) for (const k in prefs) f.elements[k].value = prefs[k];
+  $("prefs-intro").hidden = !first;
+  $("prefs-dlg").showModal();
+}
+$("prefs-form").addEventListener("submit", () => {
+  const f = $("prefs-form");
+  prefs = { spice: f.spice.value, sweet: f.sweet.value, milk: f.milk.value, caffeine: f.caffeine.value };
+  store.set("prefs", prefs);
+  render();
+});
+$("settings-btn").onclick = () => openPrefs(false);
+
+// Recipe logic
+const SPICE = ["mild", "medium", "strong"], SWEET = ["none", "low", "medium", "high"], CAF = ["none", "low", "full"];
+const needs = r => r.ingredients.filter(i => !i.optional && !ING[i.id].pantry).map(i => i.id);
+function storesFor(r) {
+  let left = new Set(r.ingredients.filter(i => !ING[i.id].pantry).map(i => i.id));
+  const picks = [];
+  while (left.size) {
+    let best = null, bestHave = [];
+    for (const s of data.stores) {
+      const have = s.sells.filter(x => left.has(x));
+      if (have.length > bestHave.length) { best = s; bestHave = have; }
+    }
+    if (!best) break;
+    picks.push({ store: best, items: bestHave });
+    bestHave.forEach(x => left.delete(x));
+  }
+  return picks;
+}
+function fits(r) {
+  const caf = prefs.caffeine === "any" ? "full" : prefs.caffeine;
+  return (r.milk.includes(prefs.milk) || r.milk.includes("none")) && CAF.indexOf(r.caffeine) <= CAF.indexOf(caf);
+}
+function score(r) {
+  const d = Math.abs(SPICE.indexOf(r.spice) - SPICE.indexOf(prefs.spice));
+  return (d === 0 ? 2 : d === 1 ? 1 : 0) + (SWEET.indexOf(r.sweet) <= SWEET.indexOf(prefs.sweet) ? 1 : 0) +
+    (prefs.milk !== "none" && r.milk.includes(prefs.milk) ? 1 : 0);
+}
+function suggestions() {
+  return achievable.filter(r => fits(r) && !skipped.includes(r.id))
+    .sort((a, b) => score(b) - score(a) || storesFor(a).length - storesFor(b).length);
+}
+
+// Cards
+function recipeCard(r, open, withSkip) {
+  const ings = r.ingredients.map(i => {
+    const ing = ING[i.id], name = ing.about ? `<a href="#i/${ing.id}">${esc(L(ing.name))}</a>` : esc(L(ing.name));
+    return `<li>${name}: ${esc(L(i.amount))}${i.optional ? ` (${t.optional})` : ""}</li>`;
+  }).join("");
+  const buy = storesFor(r).map(p => `<li>${ext(p.store.url, L(p.store.name))}: ${p.items.map(x => esc(L(ING[x].name))).join(", ")}<br><span class="meta">${t.shipping}: ${esc(L(p.store.shipping))}</span></li>`).join("");
+  const pantry = r.ingredients.filter(i => ING[i.id].pantry).map(i => L(ING[i.id].name));
+  return `<details class="card"${open ? " open" : ""}><summary><h3>${esc(L(r.name))}</h3>
+    <p class="meta">${esc(L(r.origin))}</p>
+    <p class="meta">${badge(t.rspice[r.spice])}${badge(t.rsweet[r.sweet])}${badge(t.rcaf[r.caffeine], r.caffeine === "none" ? "good" : "")}${badge(tx(t.serves, { n: r.serves }))}</p></summary>
+    <p class="note">${esc(L(r.note))} ${ext(r.source, t.original)}</p>
+    <h4>${t.ingredients}</h4><ul class="list">${ings}</ul>
+    <h4>${t.steps}</h4><ol class="list">${r.steps[lang].map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    <h4>${t.whereToBuy}</h4><ul class="list">${buy}<li>${esc(tx(t.pantry, { list: pantry.join(", ") }))}</li></ul>
+    ${withSkip ? `<div class="row"><button class="secondary" type="button" data-skip="${r.id}">${t.notForMe}</button></div>` : ""}</details>`;
+}
+function ratingText(s) {
+  if (s.rating == null) return `${t.noRating} (${tx(t.checkedOn, { d: s.rating_checked })})`;
+  const src = new URL(s.rating_source).hostname.replace(/^(www|en)\./, "");
+  return `<a href="${esc(s.rating_source)}" target="_blank" rel="noopener">${esc(tx(t.ratingOn, { r: s.rating, src }))}</a>` +
+    (s.reviews ? `, ${esc(tx(t.reviews, { n: s.reviews }))}` : "") + ` (${esc(tx(t.checkedOn, { d: s.rating_checked }))})`;
+}
+function storeCard(s) {
+  const sells = s.sells.map(x => `<a href="#i/${x}">${esc(L(ING[x].name))}</a>`).join(", ");
+  const ready = s.ready.map(p => ext(p.url, L(p.name))).join(", ");
+  return `<article class="card"><h3>${esc(L(s.name))}</h3>
+    <p class="meta">${esc(L(s.prefecture))} ${badge(t.supply[s.supply])}</p>
+    <p class="note">${esc(L(s.note))}</p>
+    <p class="meta">${t.rating}: ${ratingText(s)}</p>
+    <p class="meta">${t.shipping}: ${esc(L(s.shipping))}</p>
+    ${sells ? `<p class="meta">${t.sells}: ${sells}</p>` : ""}
+    ${ready ? `<p class="meta">${t.ready}: ${ready}</p>` : ""}
+    <p class="row">${ext(s.url, t.site)}${ext(s.maps, t.map)}</p></article>`;
+}
+function ingredientPage(id) {
+  const ing = ING[id];
+  const sellers = data.stores.filter(s => s.sells.includes(id));
+  const used = achievable.filter(r => r.ingredients.some(i => i.id === id));
+  return `<p><a href="#" id="back">${t.back}</a></p><article class="card"><h3>${esc(L(ing.name))}</h3>
+    <p class="note">${esc(L(ing.about))}</p><p class="meta">${ing.caffeine ? t.caffeineNote : t.noCaffeine}</p>
+    <h4>${t.inChai}</h4><p class="note">${esc(L(ing.chai))}</p>
+    <h4>${t.pairs}</h4><p class="note">${esc(L(ing.pairs))}</p>
+    <h4>${t.buyAt}</h4>${ing.pantry ? `<p class="note">${esc(tx(t.pantry, { list: L(ing.name) }))}</p>` :
+      sellers.length ? `<ul class="list">${sellers.map(s => `<li>${ext(s.url, L(s.name))} <span class="meta">(${esc(L(s.shipping))})</span></li>`).join("")}</ul>` : `<p class="note">${t.notSold}</p>`}
+    <h4>${t.usedIn}</h4><ul class="list">${used.map(r => `<li><a href="#r/${r.id}">${esc(L(r.name))}</a></li>`).join("")}</ul></article>`;
+}
+
+// Tabs and routing
+function selectTab(name) {
+  tab = name;
+  document.querySelectorAll('[role="tab"]').forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+  $("panel").setAttribute("aria-labelledby", "tab-" + name);
+}
+document.querySelectorAll('[role="tab"]').forEach(b => b.onclick = () => {
+  selectTab(b.dataset.tab);
+  if (location.hash) history.pushState(null, "", location.pathname);
+  render();
+});
+addEventListener("hashchange", render);
+
+function render() {
+  if (!data) return;
+  const chips = $("chips"), msg = $("msg"), list = $("list");
+  chips.innerHTML = ""; msg.textContent = "";
+  const h = location.hash;
+  if (h.startsWith("#i/") && ING[h.slice(3)]?.about) {
+    selectTab("ingredients");
+    list.innerHTML = ingredientPage(h.slice(3));
+    $("back").onclick = e => { e.preventDefault(); history.back(); };
+    scrollTo(0, 0);
+    return;
+  }
+  if (h.startsWith("#r/")) {
+    const r = achievable.find(x => x.id === h.slice(3));
+    if (r) {
+      selectTab("recipes");
+      list.innerHTML = `<p><a href="#" id="back">${t.back}</a></p>` + recipeCard(r, true, false);
+      $("back").onclick = e => { e.preventDefault(); history.back(); };
+      scrollTo(0, 0);
+      return;
+    }
+  }
+  if (tab === "you") {
+    if (!prefs) {
+      msg.textContent = t.noPrefs;
+      list.innerHTML = `<button class="primary" type="button" id="set-prefs">${t.setPrefs}</button>`;
+      $("set-prefs").onclick = () => openPrefs(true);
+      return;
+    }
+    const top = suggestions().slice(0, 3);
+    msg.textContent = top.length ? t.youIntro : t.skippedAll;
+    list.innerHTML = top.map(r => recipeCard(r, false, true)).join("") +
+      (skipped.length ? `<div class="row"><button class="secondary" type="button" id="reset-skip">${t.resetSkipped}</button></div>` : "");
+    list.querySelectorAll("[data-skip]").forEach(b => b.onclick = () => {
+      skipped.push(b.dataset.skip); store.set("skipped", skipped); render();
+    });
+    if ($("reset-skip")) $("reset-skip").onclick = () => { skipped = []; store.set("skipped", skipped); render(); };
+    return;
+  }
+  if (tab === "recipes") {
+    const regions = ["", ...Object.keys(t.region)];
+    chips.innerHTML = regions.map(g => `<button class="chip" type="button" data-g="${g}" aria-pressed="${g === region}">${esc(g ? t.region[g] : t.all)}</button>`).join("") +
+      `<button class="chip" type="button" id="decaf" aria-pressed="${decafOnly}">${esc(t.decaf)}</button>`;
+    chips.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { region = b.dataset.g; render(); });
+    $("decaf").onclick = () => { decafOnly = !decafOnly; render(); };
+    const shown = achievable.filter(r => (!region || r.region === region) && (!decafOnly || r.caffeine === "none"));
+    msg.textContent = tx(t.count, { n: shown.length });
+    list.innerHTML = shown.map(r => recipeCard(r, false, false)).join("");
+    return;
+  }
+  if (tab === "shops") { list.innerHTML = data.stores.map(storeCard).join(""); return; }
+  const spices = data.ingredients.filter(i => i.about).sort((a, b) => L(a.name).localeCompare(L(b.name), lang));
+  list.innerHTML = `<div class="ing-grid">${spices.map(i => `<a href="#i/${i.id}">${esc(L(i.name))}</a>`).join("")}</div>`;
+}
+
+fetch(DATA_URL).then(r => r.json()).then(d => {
+  data = d;
+  ING = Object.fromEntries(d.ingredients.map(i => [i.id, i]));
+  const sold = new Set(d.stores.flatMap(s => s.sells));
+  achievable = d.recipes.filter(r => needs(r).every(id => sold.has(id)));
+  $("checked").textContent = d.checked;
+  render();
+  if (!prefs) openPrefs(true);
+}).catch(() => { $("msg").textContent = t.loadErr; });
+</script>
+</body>
+</html>
