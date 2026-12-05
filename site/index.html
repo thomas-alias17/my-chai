@@ -92,6 +92,7 @@ dialog h2 { margin-top: 0; }
 fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 legend { font-weight: 600; margin-bottom: .4rem; }
 .opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+.opts[data-name="spice"] { flex-direction: column; align-items: flex-start; }
 .opts label { padding: .45rem .8rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--chip); }
 .opts input { accent-color: var(--accent); margin: 0 .35rem 0 0; }
 </style>
@@ -164,7 +165,7 @@ const T = {
     inChai: "In chai", pairs: "Also good in", buyAt: "Buy at", usedIn: "Used in", caffeineNote: "Contains caffeine.", noCaffeine: "Caffeine-free.",
     back: "Back", notSold: "Not sold by the shops in this app yet.",
     opts: {
-      spice: { mild: "Mild", medium: "Medium", strong: "Strong" },
+      spice: { mild: "Mild: a hint of cardamom, like a café chai latte", medium: "Medium: ginger and cinnamon you can clearly taste", strong: "Strong: peppery heat in the throat, like Indian street chai" },
       sweet: { none: "None", low: "Low", medium: "Medium", high: "Sweet" },
       milk: { cow: "Cow milk", plant: "Plant milk", none: "No milk" },
       caffeine: { none: "None", low: "A little", any: "Any" }
@@ -172,6 +173,14 @@ const T = {
     rcaf: { none: "Caffeine-free", low: "Low caffeine", full: "Caffeine" },
     rspice: { mild: "Mild spice", medium: "Medium spice", strong: "Strong spice" },
     rsweet: { none: "Unsweetened", low: "Low sugar", medium: "Medium sweet", high: "Sweet" },
+    sum: { tea: "Tea", water: "Water", milk: "Milk", min: "{n} min", overnight: "+ overnight" },
+    stronger: "Stronger: simmer the spices 3 more minutes before adding the tea (longer tea only adds bitterness), or add one more of each whole spice.",
+    build: { title: "Make your own chai", intro: "Pick a base and your spices; amounts are a starting point per cup, scaled by strength.", base: "Base", cups: "Cups", strength: "Strength",
+      bases: { "black-tea": "Black tea", hojicha: "Hojicha", rooibos: "Rooibos", none: "No tea (spiced milk)" },
+      units: { pod: ["pod", "pods"], "": ["", ""], cm: ["cm", "cm"], tsp: ["tsp", "tsp"], tbsp: ["tbsp", "tbsp"], pinch: ["pinch", "pinches"], strand: ["strand", "strands"], star: ["star", "stars"], leaf: ["leaf", "leaves"] },
+      crush: "Crush the whole spices; grate the ginger if using.", simmer: "Simmer the spices in {w} ml water for {t} minutes.",
+      addBase: { "black-tea": "Add the tea and simmer 2 minutes.", hojicha: "Add the hojicha and simmer 2 minutes.", rooibos: "Add the rooibos and simmer 5 minutes." },
+      addMilk: "Add {m} ml {name}, bring just to a boil, sweeten to taste and strain.", noMilk: "Sweeten to taste and strain.", pick: "Tick at least one spice." },
     loadErr: "Could not load the list. Check your connection and reload."
   },
   ja: {
@@ -198,7 +207,7 @@ const T = {
     inChai: "チャイでの使い方", pairs: "ほかにも合う料理", buyAt: "購入先", usedIn: "使うレシピ", caffeineNote: "カフェインを含む。", noCaffeine: "カフェインなし。",
     back: "戻る", notSold: "このアプリのショップではまだ扱いがありません。",
     opts: {
-      spice: { mild: "マイルド", medium: "中くらい", strong: "強め" },
+      spice: { mild: "マイルド: カフェのチャイラテのように、カルダモンがほのかに香る", medium: "中くらい: 生姜とシナモンがはっきり感じられる", strong: "強め: インドの屋台チャイのように、胡椒の辛さがのどに来る" },
       sweet: { none: "なし", low: "控えめ", medium: "ふつう", high: "甘め" },
       milk: { cow: "牛乳", plant: "植物性ミルク", none: "ミルクなし" },
       caffeine: { none: "なし", low: "少しなら", any: "気にしない" }
@@ -206,6 +215,14 @@ const T = {
     rcaf: { none: "カフェインなし", low: "カフェイン少なめ", full: "カフェインあり" },
     rspice: { mild: "スパイス控えめ", medium: "スパイス中くらい", strong: "スパイス強め" },
     rsweet: { none: "甘さなし", low: "甘さ控えめ", medium: "ふつうの甘さ", high: "甘め" },
+    sum: { tea: "茶葉", water: "水", milk: "ミルク", min: "{n}分", overnight: "+ 一晩" },
+    stronger: "もっと強く: 茶葉を入れる前にスパイスをあと3分煮る(茶葉を長く煮ると苦くなるだけ)か、ホールスパイスを1つずつ増やす。",
+    build: { title: "自分だけのチャイを作る", intro: "ベースとスパイスを選んでください。分量は1杯あたりの目安で、強さに合わせて増減します。", base: "ベース", cups: "杯数", strength: "強さ",
+      bases: { "black-tea": "紅茶", hojicha: "ほうじ茶", rooibos: "ルイボス", none: "茶葉なし(スパイスミルク)" },
+      units: { pod: ["粒", "粒"], "": ["個", "個"], cm: ["cm", "cm"], tsp: ["小さじ", "小さじ"], tbsp: ["大さじ", "大さじ"], pinch: ["つまみ", "つまみ"], strand: ["本", "本"], star: ["個", "個"], leaf: ["枚", "枚"] },
+      crush: "ホールスパイスを砕く。生姜を使うならすりおろす。", simmer: "水{w} mlでスパイスを{t}分煮る。",
+      addBase: { "black-tea": "茶葉を入れて2分煮る。", hojicha: "ほうじ茶を入れて2分煮る。", rooibos: "ルイボスを入れて5分煮る。" },
+      addMilk: "{name}{m} mlを加え、沸騰直前まで温め、お好みで甘みをつけてこす。", noMilk: "お好みで甘みをつけてこす。", pick: "スパイスを1つ以上選んでください。" },
     loadErr: "リストを読み込めませんでした。接続を確認して再読み込みしてください。"
   }
 };
@@ -300,12 +317,18 @@ function recipeCard(r, open, withSkip) {
   }).join("");
   const buy = storesFor(r).map(p => `<li>${ext(p.store.url, L(p.store.name))}: ${p.items.map(x => esc(L(ING[x].name))).join(", ")}<br><span class="meta">${t.shipping}: ${esc(L(p.store.shipping))}</span></li>`).join("");
   const pantry = r.ingredients.filter(i => ING[i.id].pantry).map(i => L(ING[i.id].name));
+  const amt = ids => r.ingredients.filter(i => ids.includes(i.id)).map(i => L(i.amount)).join(" + ");
+  const parts = [[t.sum.tea, amt(["black-tea", "green-tea", "hojicha", "matcha", "rooibos", "hibiscus"])], [t.sum.water, amt(["water"])],
+    [t.sum.milk, amt(["milk", "plant-milk", "evaporated-milk"])]].filter(x => x[1]).map(x => x[0] + " " + x[1]);
+  parts.push(tx(t.sum.min, { n: r.minutes }) + (r.overnight ? " " + t.sum.overnight : ""));
+  const spiced = r.ingredients.some(i => ING[i.id].kind === "spice") && r.ingredients.some(i => ["black-tea", "green-tea", "hojicha", "rooibos"].includes(i.id));
   return `<details class="card"${open ? " open" : ""}><summary><h3>${esc(L(r.name))}</h3>
-    <p class="meta">${esc(L(r.origin))}</p>
+    <p class="meta">${esc(L(r.origin))}</p><p class="meta">${esc(parts.join(" · "))}</p>
     <p class="meta">${badge(t.rspice[r.spice])}${badge(t.rsweet[r.sweet])}${badge(t.rcaf[r.caffeine], r.caffeine === "none" ? "good" : "")}${badge(tx(t.serves, { n: r.serves }))}</p></summary>
     <p class="note">${esc(L(r.note))} ${ext(r.source, t.original)}</p>
     <h4>${t.ingredients}</h4><ul class="list">${ings}</ul>
     <h4>${t.steps}</h4><ol class="list">${r.steps[lang].map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    ${spiced ? `<p class="meta">${esc(t.stronger)}</p>` : ""}
     <h4>${t.whereToBuy}</h4><ul class="list">${buy}<li>${esc(tx(t.pantry, { list: pantry.join(", ") }))}</li></ul>
     ${withSkip ? `<div class="row"><button class="secondary" type="button" data-skip="${r.id}">${t.notForMe}</button></div>` : ""}</details>`;
 }
@@ -338,6 +361,55 @@ function ingredientPage(id) {
     <h4>${t.buyAt}</h4>${ing.pantry ? `<p class="note">${esc(tx(t.pantry, { list: L(ing.name) }))}</p>` :
       sellers.length ? `<ul class="list">${sellers.map(s => `<li>${ext(s.url, L(s.name))} <span class="meta">(${esc(L(s.shipping))})</span></li>`).join("")}</ul>` : `<p class="note">${t.notSold}</p>`}
     <h4>${t.usedIn}</h4><ul class="list">${used.map(r => `<li><a href="#r/${r.id}">${esc(L(r.name))}</a></li>`).join("")}</ul></article>`;
+}
+
+// Spice-mix builder
+let mix = store.get("mix", null);
+const MULT = { mild: 0.5, medium: 1, strong: 1.5 }, SIMMER = { mild: 3, medium: 5, strong: 8 }, BASE_MIN = { "black-tea": 2, hojicha: 2, rooibos: 5, none: 0 };
+function amountText(n, u) {
+  const b = t.build.units[u];
+  if (u === "tsp" || u === "tbsp") {
+    const q = Math.max(0.25, Math.round(n * 4) / 4), w = Math.floor(q), f = { 0.25: "1/4", 0.5: "1/2", 0.75: "3/4" }[q - w] || "";
+    const num = (w ? w + (f ? " " : "") : "") + f;
+    return lang === "ja" ? b[0] + num : num + " " + u;
+  }
+  if (u === "cm") return Math.max(0.5, Math.round(n * 2) / 2) + " cm";
+  const k = u === "star" ? Math.max(0.5, Math.round(n * 2) / 2) : Math.max(1, Math.round(n));
+  if (lang === "ja") return u === "pinch" ? (k === 1 ? "ひとつまみ" : k + "つまみ") : (k === 0.5 ? "半" : k) + b[0];
+  return (k === 0.5 ? "1/2" : k) + (b[0] ? " " + (k > 1 ? b[1] : b[0]) : "");
+}
+function builder() {
+  mix ||= { base: "black-tea", cups: 2, strength: prefs?.spice || "medium", spices: ["green-cardamom", "cinnamon", "cloves", "black-pepper", "ginger"] };
+  const spices = data.ingredients.filter(i => i.dose && !(i.id in BASE_MIN));
+  const sel = (id, opts, val) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}"${String(v) === String(val) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  const chosen = spices.filter(i => mix.spices.includes(i.id)), cups = mix.cups, m = MULT[mix.strength];
+  const milkId = prefs?.milk === "plant" ? "plant-milk" : prefs?.milk === "none" ? null : "milk";
+  const water = milkId ? 150 * cups : 270 * cups, milk = milkId ? 120 * cups : 0;
+  const lines = chosen.map(i => `<li>${i.about ? `<a href="#i/${i.id}">${esc(L(i.name))}</a>` : esc(L(i.name))}: ${esc(amountText(i.dose.n * cups * m, i.dose.u))}</li>`);
+  if (mix.base !== "none") { const b = ING[mix.base]; lines.push(`<li><a href="#i/${b.id}">${esc(L(b.name))}</a>: ${esc(amountText(b.dose.n * cups, b.dose.u))}</li>`); }
+  const steps = [t.build.crush, tx(t.build.simmer, { w: water, t: SIMMER[mix.strength] })];
+  if (mix.base !== "none") steps.push(t.build.addBase[mix.base]);
+  steps.push(milkId ? tx(t.build.addMilk, { m: milk, name: lang === "en" ? L(ING[milkId].name).toLowerCase() : L(ING[milkId].name) }) : t.build.noMilk);
+  const buy = storesFor({ ingredients: [...chosen.map(i => ({ id: i.id })), ...(mix.base !== "none" ? [{ id: mix.base }] : [])] });
+  const total = SIMMER[mix.strength] + BASE_MIN[mix.base] + 3;
+  return `<article class="card"><h3>${t.build.title}</h3><p class="meta">${t.build.intro}</p>
+    <div class="row"><label>${t.build.base} ${sel("b-base", Object.entries(t.build.bases), mix.base)}</label>
+    <label>${t.build.cups} ${sel("b-cups", [[1, 1], [2, 2], [3, 3], [4, 4]], cups)}</label>
+    <label>${t.build.strength} ${sel("b-str", SPICE.map(v => [v, t.rspice[v]]), mix.strength)}</label></div>
+    <div class="chips">${spices.map(i => `<button class="chip" type="button" data-sp="${i.id}" aria-pressed="${mix.spices.includes(i.id)}">${esc(L(i.name))}</button>`).join("")}</div>
+    ${chosen.length ? `<p class="meta">${esc(tx(t.sum.min, { n: total }))} · ${esc(t.sum.water)} ${water} ml${milk ? ` · ${esc(t.sum.milk)} ${milk} ml` : ""}</p>
+    <h4>${t.ingredients}</h4><ul class="list">${lines.join("")}</ul>
+    <h4>${t.steps}</h4><ol class="list">${steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+    <h4>${t.whereToBuy}</h4><ul class="list">${buy.map(p => `<li>${ext(p.store.url, L(p.store.name))}: ${p.items.map(x => esc(L(ING[x].name))).join(", ")}</li>`).join("")}</ul>` : `<p class="msg">${t.build.pick}</p>`}</article>`;
+}
+function wireBuilder() {
+  const save = () => { store.set("mix", mix); render(); };
+  $("b-base").onchange = e => { mix.base = e.target.value; save(); };
+  $("b-cups").onchange = e => { mix.cups = +e.target.value; save(); };
+  $("b-str").onchange = e => { mix.strength = e.target.value; save(); };
+  document.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => {
+    const id = b.dataset.sp; mix.spices = mix.spices.includes(id) ? mix.spices.filter(x => x !== id) : [...mix.spices, id]; save();
+  });
 }
 
 // Tabs and routing
@@ -405,7 +477,8 @@ function render() {
   }
   if (tab === "shops") { list.innerHTML = data.stores.map(storeCard).join(""); return; }
   const spices = data.ingredients.filter(i => i.about).sort((a, b) => L(a.name).localeCompare(L(b.name), lang));
-  list.innerHTML = `<div class="ing-grid">${spices.map(i => `<a href="#i/${i.id}">${esc(L(i.name))}</a>`).join("")}</div>`;
+  list.innerHTML = builder() + `<div class="ing-grid">${spices.map(i => `<a href="#i/${i.id}">${esc(L(i.name))}</a>`).join("")}</div>`;
+  wireBuilder();
 }
 
 fetch(DATA_URL).then(r => r.json()).then(d => {

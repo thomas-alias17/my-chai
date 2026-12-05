@@ -18,9 +18,9 @@ PWA that suggests chai recipes for the user's taste and shows where to buy each 
 ## data.json format
 
 `{"checked", "ingredients", "stores", "recipes"}`, UTF-8, indent 1, keys in the existing order.
-- ingredient: `id`, `name {en,ja}`, `kind`, `pantry` (bool: any Japanese supermarket), `caffeine` (bool); non-pantry and notable teas also `about`, `chai`, `pairs` (`{en,ja}`), which give them a spice page.
+- ingredient: `id`, `name {en,ja}`, `kind`, `pantry` (bool: any Japanese supermarket), `caffeine` (bool); non-pantry and notable teas also `about`, `chai`, `pairs` (`{en,ja}`), which give them a spice page. Ingredients offered in the spice-mix builder also have `dose` (`{n, u}`: starting amount per cup at medium strength; u is pod, cm, tsp, tbsp, pinch, strand, star, leaf or empty for a count).
 - store: `id`, `name`, `url`, `maps`, `prefecture`, `supply` (producer | direct-import | specialist), `note`, `rating`, `reviews`, `rating_source` (URL or null), `rating_checked`, `shipping`, `sells` (ingredient ids), `ready` ([`name`, `url`]), `verified`.
-- recipe: `id`, `name`, `origin`, `region` (india | south-asia | middle-east | africa | east-asia | americas-europe), `note` (says how it was adapted), `source` (the published recipe), `spice` (mild | medium | strong), `sweet` (none | low | medium | high), `milk` (list of cow | plant | none), `caffeine` (none | low | full), `serves`, `ingredients` ([`id`, `amount {en,ja}`, optional `optional`]), `steps {en: [], ja: []}`.
+- recipe: `id`, `name`, `origin`, `region` (india | south-asia | middle-east | africa | east-asia | americas-europe), `note` (says how it was adapted), `source` (the published recipe), `spice` (mild | medium | strong), `sweet` (none | low | medium | high), `milk` (list of cow | plant | none), `caffeine` (none | low | full), `serves`, `minutes` (total time), optional `overnight` (true when it rests overnight), `ingredients` ([`id`, `amount {en,ja}`, optional `optional`]), `steps {en: [], ja: []}`.
 
 ## Store rules
 
