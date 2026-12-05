@@ -4,8 +4,8 @@
   "description": "Chai recipes from around the world matched to your taste, with online shops in Japan for every spice.",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#faf4ea",
-  "theme_color": "#6b3f24",
+  "background_color": "#f7f4ee",
+  "theme_color": "#f7f4ee",
   "icons": [
     {
       "src": "/favicon.png",
