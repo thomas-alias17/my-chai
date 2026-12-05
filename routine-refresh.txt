@@ -2,7 +2,7 @@ My Chai weekly store refresh.
 
 IMPORTANT: this is an unattended run. No user will read or answer anything until it ends: never ask a question, never wait for confirmation, and decide yourself using the rules below. If an item cannot be processed, skip it and report it in the summary. The run ends the moment you end your turn, and anything still running in the background is killed. Never run commands in the background, never wait for monitors or notifications, and never end your turn until the final step is pushed or has failed.
 
-1. Load data.json. Sort the entries of "stores" by "verified" ascending. Work through that order until 4 stores have been read successfully or 8 have been attempted, whichever comes first. Do not touch recipes, ingredients or any other store.
+1. Load data.json. Sort the entries of "stores" by "verified" ascending. Work through that order until 4 stores have been read successfully or 8 have been attempted, whichever comes first. Do not touch recipes, ingredients or any other store. Always do this, even if every store was verified recently or today: a run that checks nothing is a failed run.
 2. Fetch in the foreground, one URL at a time with plain curl (20 s timeout, 2 s pause), at most 10 per shell command. On 429 or timeout retry once at the end; on 403 try WebFetch once.
 3. For each store:
    a. Fetch its "url". If it returns 404, or the page says the shop has closed (閉店, 閉業, 営業終了, "permanently closed"), delete the store. Remove nothing else.
