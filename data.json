@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-05",
+ "checked": "2026-12-07",
  "ingredients": [
   {
    "id": "black-tea",
@@ -1354,7 +1354,7 @@
     "pistachio"
    ],
    "ready": [],
-   "verified": "2026-12-05"
+   "verified": "2026-12-07"
   },
   {
    "id": "ambika",
@@ -1405,7 +1405,7 @@
     "pistachio"
    ],
    "ready": [],
-   "verified": "2026-12-05"
+   "verified": "2026-12-07"
   },
   {
    "id": "makaibari",
@@ -1436,7 +1436,7 @@
     "black-tea"
    ],
    "ready": [],
-   "verified": "2026-12-05"
+   "verified": "2026-12-07"
   },
   {
    "id": "inspice",
@@ -1473,7 +1473,7 @@
      "url": "https://inspice.jp/"
     }
    ],
-   "verified": "2026-12-05"
+   "verified": "2026-12-07"
   },
   {
    "id": "moksha",
