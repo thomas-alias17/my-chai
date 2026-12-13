@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-13",
  "ingredients": [
   {
    "id": "black-tea",
@@ -1354,7 +1354,7 @@
     "pistachio"
    ],
    "ready": [],
-   "verified": "2026-12-07"
+   "verified": "2026-12-13"
   },
   {
    "id": "ambika",
@@ -1405,7 +1405,7 @@
     "pistachio"
    ],
    "ready": [],
-   "verified": "2026-12-07"
+   "verified": "2026-12-13"
   },
   {
    "id": "makaibari",
@@ -1510,7 +1510,7 @@
      "url": "https://mokshajapan.jp/"
     }
    ],
-   "verified": "2026-12-05"
+   "verified": "2026-12-13"
   },
   {
    "id": "chiyaba",
@@ -1554,7 +1554,7 @@
      "url": "https://chiyaba.com/collections/all"
     }
    ],
-   "verified": "2026-12-05"
+   "verified": "2026-12-13"
   }
  ],
  "recipes": [
